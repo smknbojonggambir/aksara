@@ -1,0 +1,2 @@
+# aksara
+Majalah Sekolah Digital
