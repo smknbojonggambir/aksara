@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKSARA — SMK Negeri Bojonggambir</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=Syne:wght@400;600;700;800&family=Karla:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f0a;
+  --surface: #141710;
+  --card: #1a1e15;
+  --border: #2a2f22;
+  --border2: #343a2a;
+  --text: #e8ead4;
+  --muted: #7a8060;
+  --muted2: #5a6045;
+  --accent: #b8d45a;
+  --accent2: #8fb030;
+  --accent-dark: #1e2810;
+  --red: #e05a3a;
+  --gold: #d4a840;
+  --blue: #5ab4d4;
+  --font-display: 'Fraunces', serif;
+  --font-ui: 'Syne', sans-serif;
+  --font-body: 'Karla', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* ── UTILS ── */
+.hidden { display: none !important; }
+.fade-in { animation: fadeIn 0.4s ease both; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+@keyframes slideIn { from { opacity:0; transform:translateX(-20px); } to { opacity:1; transform:none; } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+
+/* ══════════════════════════════════════════
+   LOGIN SCREEN
+══════════════════════════════════════════ */
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+#login-screen::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(184,212,90,0.06) 0%, transparent 70%);
+  top: -100px; right: -100px;
+  pointer-events: none;
+}
+#login-screen::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(90,180,212,0.04) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+  pointer-events: none;
+}
+
+.login-wrap {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.login-brand .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px; height: 64px;
+  background: var(--accent);
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.login-brand .brand-mark svg { width:32px; height:32px; }
+.login-brand h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+.login-brand h1 span { color: var(--accent); }
+.login-brand p {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-family: var(--font-ui);
+}
+
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+  animation: fadeIn 0.5s ease both;
+}
+
+.role-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--card);
+  padding: 4px;
+  border-radius: 6px;
+  margin-bottom: 28px;
+}
+.role-tab {
+  flex: 1;
+  padding: 9px 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.role-tab.active {
+  background: var(--accent);
+  color: var(--bg);
+}
+.role-tab:hover:not(.active) { color: var(--text); }
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--accent);
+}
+.form-group input::placeholder { color: var(--muted2); }
+.form-group select option { background: var(--card); }
+
+.login-hint {
+  background: var(--accent-dark);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  font-size: 12.5px;
+  color: var(--accent2);
+  line-height: 1.6;
+}
+.login-hint strong { color: var(--accent); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  width: 100%;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { border-color: var(--border2); color: var(--text); }
+.btn-danger { background: rgba(224,90,58,0.15); color: var(--red); border: 1px solid rgba(224,90,58,0.3); }
+.btn-danger:hover { background: rgba(224,90,58,0.25); }
+.btn-blue { background: rgba(90,180,212,0.15); color: var(--blue); border: 1px solid rgba(90,180,212,0.3); }
+.btn-blue:hover { background: rgba(90,180,212,0.25); }
+.btn-sm { padding: 7px 14px; font-size: 11px; }
+
+/* ══════════════════════════════════════════
+   APP SHELL
+══════════════════════════════════════════ */
+#app { display:flex; min-height:100vh; }
+
+/* SIDEBAR */
+#sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+.sidebar-logo {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sidebar-logo .logo-mark {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 3px;
+  display: flex; align-items:center; justify-content:center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--bg);
+  flex-shrink: 0;
+}
+.sidebar-logo .logo-text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.sidebar-logo .logo-sub {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.sidebar-user {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items:center; justify-content:center;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.avatar-siswa  { background: rgba(184,212,90,0.2); color: var(--accent); }
+.avatar-guru   { background: rgba(90,180,212,0.2); color: var(--blue); }
+.avatar-kepsek { background: rgba(212,168,64,0.2); color: var(--gold); }
+.user-info { flex:1; min-width:0; }
+.user-name { font-size: 13px; font-weight: 600; color: var(--text); truncate: true; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.user-role { font-family: var(--font-ui); font-size: 10px; letter-spacing:1px; text-transform:uppercase; }
+.role-siswa  { color: var(--accent); }
+.role-guru   { color: var(--blue); }
+.role-kepsek { color: var(--gold); }
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 0;
+  overflow-y: auto;
+}
+.nav-section-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted2);
+  padding: 8px 20px 4px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 14px;
+  border-left: 2px solid transparent;
+  font-family: var(--font-ui);
+  font-weight: 600;
+}
+.nav-item .nav-icon { font-size: 16px; width: 20px; text-align:center; }
+.nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(184,212,90,0.06); }
+.nav-badge {
+  margin-left: auto;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  animation: pulse 2s infinite;
+}
+
+.sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 8px;
+}
+.sidebar-footer .btn { flex:1; font-size:11px; padding: 8px 10px; }
+
+/* MAIN CONTENT */
+#main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.topbar-actions { display:flex; gap:8px; }
+
+.content-area {
+  padding: 28px;
+  flex: 1;
+}
+
+/* ══════════════════════════════════════════
+   DASHBOARD STATS
+══════════════════════════════════════════ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease both;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 60px; height: 60px;
+  border-radius: 50% 0 0 0;
+  opacity: 0.08;
+}
+.stat-card.green::before { background: var(--accent); }
+.stat-card.blue::before  { background: var(--blue); }
+.stat-card.gold::before  { background: var(--gold); }
+.stat-card.red::before   { background: var(--red); }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-card.green .stat-num { color: var(--accent); }
+.stat-card.blue  .stat-num { color: var(--blue); }
+.stat-card.gold  .stat-num { color: var(--gold); }
+.stat-card.red   .stat-num { color: var(--red); }
+.stat-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ══════════════════════════════════════════
+   ARTIKEL EDITOR
+══════════════════════════════════════════ */
+.editor-wrap {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  animation: fadeIn 0.4s ease both;
+}
+@media (max-width: 900px) { .editor-wrap { grid-template-columns: 1fr; } }
+
+.editor-main {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.editor-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.editor-header h3 {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.editor-body { padding: 20px; }
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--accent);
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--muted2); }
+.field select option { background: var(--card); }
+.field textarea { min-height: 280px; line-height: 1.7; }
+.field-title input {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  padding: 14px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.toolbar-btn {
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.15s;
+}
+.toolbar-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* SIDEBAR PANEL */
+.editor-sidebar { display:flex; flex-direction:column; gap:16px; }
+.side-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease 0.1s both;
+}
+.panel-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.panel-body { padding: 16px; }
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.si-draft    { background: rgba(122,128,96,0.2); color: var(--muted); }
+.si-pending  { background: rgba(212,168,64,0.15); color: var(--gold); }
+.si-approved { background: rgba(184,212,90,0.15); color: var(--accent); }
+.si-rejected { background: rgba(224,90,58,0.15); color: var(--red); }
+.si-dot { width:8px; height:8px; border-radius:50%; background:currentColor; }
+
+/* ══════════════════════════════════════════
+   ARTICLE LIST (CMS TABLE)
+══════════════════════════════════════════ */
+.article-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  animation: fadeIn 0.4s ease both;
+}
+.list-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.list-header h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+.list-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--border2); color: var(--text); }
+.filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(184,212,90,0.08); }
+
+.article-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.article-item:last-child { border-bottom: none; }
+.article-item:hover { background: rgba(255,255,255,0.02); }
+.art-meta {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.art-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.art-excerpt {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.art-actions { display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.badge-draft    { background: rgba(122,128,96,0.2); color: var(--muted); }
+.badge-pending  { background: rgba(212,168,64,0.15); color: var(--gold); }
+.badge-approved { background: rgba(184,212,90,0.15); color: var(--accent); }
+.badge-rejected { background: rgba(224,90,58,0.15); color: var(--red); }
+.badge-cat {
+  background: rgba(90,180,212,0.12);
+  color: var(--blue);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+/* ══════════════════════════════════════════
+   PUBLIC MAGAZINE (HOMEPAGE)
+══════════════════════════════════════════ */
+#public-view {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.pub-nav {
+  background: rgba(13,15,10,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.pub-nav-brand {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--text);
+}
+.pub-nav-brand span { color: var(--accent); }
+.pub-nav-links { display:flex; gap:4px; align-items:center; }
+.pub-nav-link {
+  padding: 6px 12px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: color 0.15s;
+}
+.pub-nav-link:hover { color: var(--text); }
+.pub-nav-cta {
+  padding: 7px 16px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pub-nav-cta:hover { background: var(--accent2); }
+
+.pub-hero {
+  padding: 80px 40px 60px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.pub-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 60% 50%, rgba(184,212,90,0.06) 0%, transparent 60%);
+}
+.pub-hero-inner { max-width: 1200px; margin:0 auto; position:relative; }
+.hero-tag {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-tag::before {
+  content: '';
+  width: 30px; height: 2px;
+  background: var(--accent);
+}
+.pub-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+.pub-hero h1 em { font-style: italic; color: var(--accent); }
+.pub-hero-meta {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.pub-content { max-width: 1200px; margin: 0 auto; padding: 48px 40px; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+.section-head span {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* FEATURED ARTICLE */
+.featured-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  margin-bottom: 48px;
+}
+@media (max-width: 800px) { .featured-grid { grid-template-columns: 1fr; } }
+
+.featured-main {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.featured-main:hover { border-color: var(--border2); }
+.featured-main::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.feat-cat {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.feat-cat::before { content:''; width:20px; height:1px; background:var(--accent); }
+.feat-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.feat-excerpt {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.feat-byline {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.byline-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--accent-dark);
+  color: var(--accent);
+  display: flex; align-items:center; justify-content:center;
+  font-size: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.featured-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pub-card-sm {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px 20px;
+  flex: 1;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.pub-card-sm:hover { border-color: var(--border2); }
+.pub-card-sm .feat-cat { margin-bottom: 8px; }
+.pub-card-sm .feat-title { font-size: 16px; margin-bottom: 8px; }
+.pub-card-sm .feat-excerpt {
+  font-size: 12.5px;
+  -webkit-line-clamp: 2;
+  margin-bottom: 10px;
+}
+
+/* ARTICLE GRID */
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.pub-article-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+  animation: fadeIn 0.4s ease both;
+}
+.pub-article-card:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+.pub-article-card .feat-title { font-size: 17px; margin-bottom: 10px; }
+.pub-article-card .feat-excerpt { -webkit-line-clamp: 3; margin-bottom: 14px; }
+
+/* ARTICLE DETAIL */
+#article-detail {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  animation: fadeIn 0.4s ease both;
+}
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.15s;
+}
+.detail-back:hover { color: var(--accent); }
+.detail-cat {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.detail-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+}
+.detail-byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 36px;
+}
+.detail-byline-info { font-size: 13px; }
+.detail-byline-name { color: var(--text); font-weight: 600; }
+.detail-byline-meta { color: var(--muted); font-size: 12px; }
+.detail-body {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #c8caa8;
+}
+.detail-body p { margin-bottom: 1.4em; }
+
+/* ══════════════════════════════════════════
+   TOAST / MODAL
+══════════════════════════════════════════ */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast-msg {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 12px 18px;
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--text);
+  animation: slideIn 0.3s ease both;
+  min-width: 260px;
+}
+.toast-msg.error { border-left-color: var(--red); }
+.toast-msg.info  { border-left-color: var(--blue); }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease both;
+}
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  max-width: 480px;
+  width: 100%;
+}
+.modal h3 { font-family: var(--font-display); font-size: 22px; margin-bottom: 12px; }
+.modal p  { color: var(--muted); font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
+.modal-actions { display:flex; gap:8px; justify-content:flex-end; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+.empty-state p { font-size: 14px; margin-top: 8px; }
+.empty-state h3 { font-family: var(--font-display); font-size: 20px; color: var(--text); opacity: 0.5; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ══ TOAST ══ -->
+<div id="toast"></div>
+
+<!-- ══════════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-wrap">
+    <div class="login-brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M6 8h20M6 16h14M6 24h10" stroke="#0d0f0a" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="26" cy="24" r="5" fill="#0d0f0a"/>
+          <path d="M24 24l1.5 1.5L28 22" stroke="#b8d45a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>AK<span>SARA</span></h1>
+      <p>SMK Negeri Bojonggambir</p>
+    </div>
+
+    <div class="login-card">
+      <div class="role-tabs">
+        <button class="role-tab active" onclick="selectRole('siswa', this)">Siswa</button>
+        <button class="role-tab" onclick="selectRole('guru', this)">Guru</button>
+        <button class="role-tab" onclick="selectRole('kepsek', this)">Kepsek</button>
+      </div>
+
+      <div class="login-hint" id="login-hint">
+        <strong>Demo Siswa:</strong> Bisa menulis & kirim artikel.<br>
+        Gunakan: email apapun / password: <strong>123456</strong>
+      </div>
+
+      <div class="form-group">
+        <label>Nama Lengkap / Email</label>
+        <input type="text" id="login-name" placeholder="contoh: Sari Nuraeni" />
+      </div>
+      <div class="form-group" id="kelas-group" style="display:none;">
+        <label>Kelas</label>
+        <select id="login-kelas">
+          <optgroup label="── APHP (Agribisnis Pengolahan Hasil Pertanian) ──">
+            <option value="X APHP">X APHP</option>
+            <option value="XI APHP">XI APHP</option>
+            <option value="XII APHP">XII APHP</option>
+          </optgroup>
+          <optgroup label="── DKV (Desain Komunikasi Visual) ──">
+            <option value="X DKV">X DKV</option>
+            <option value="XI DKV">XI DKV</option>
+            <option value="XII DKV">XII DKV</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group" id="mapel-group" style="display:none;">
+        <label>Mata Pelajaran / Bidang</label>
+        <input type="text" id="login-mapel" placeholder="contoh: Pengolahan Hasil Pertanian / DKV" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="••••••" onkeydown="if(event.key==='Enter')doLogin()" />
+      </div>
+      <button class="btn btn-primary" onclick="doLogin()">
+        <span>Masuk ke Dasbor</span>
+        <span>→</span>
+      </button>
+    </div>
+    <p style="text-align:center; margin-top:16px; font-size:12px; color:var(--muted);">
+      Atau <span style="color:var(--accent); cursor:pointer;" onclick="showPublic()">lihat majalah tanpa login</span>
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     APP (CMS DASHBOARD)
+══════════════════════════════════════════ -->
+<div id="app" class="hidden">
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">A</div>
+      <div>
+        <div class="logo-text">AKSARA</div>
+        <div class="logo-sub">SMK N Bojonggambir</div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sb-avatar">R</div>
+      <div class="user-info">
+        <div class="user-name" id="sb-name">Nama</div>
+        <div class="user-role" id="sb-role">Siswa</div>
+      </div>
+    </div>
+
+    <div class="sidebar-nav" id="sidebar-nav"></div>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-ghost btn-sm" onclick="showPublic()">🌐 Lihat Web</button>
+      <button class="btn btn-danger btn-sm" onclick="doLogout()">Keluar</button>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dasbor</div>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </div>
+    <div class="content-area" id="content-area"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PUBLIC MAGAZINE
+══════════════════════════════════════════ -->
+<div id="public-view" class="hidden">
+  <nav class="pub-nav">
+    <div class="pub-nav-brand">AK<span>SARA</span></div>
+    <div class="pub-nav-links">
+      <span class="pub-nav-link" onclick="pubFilter('all')">Semua</span>
+      <span class="pub-nav-link" onclick="pubFilter('Berita Sekolah')">Berita</span>
+      <span class="pub-nav-link" onclick="pubFilter('APHP — Agribisnis & Pertanian')">APHP</span>
+      <span class="pub-nav-link" onclick="pubFilter('DKV — Desain & Kreasi')">DKV</span>
+      <span class="pub-nav-link" onclick="pubFilter('Olahraga & Prestasi')">Olahraga</span>
+      <span class="pub-nav-link" onclick="pubFilter('Sastra & Budaya')">Sastra</span>
+      <span class="pub-nav-link" onclick="pubFilter('Opini')">Opini</span>
+    </div>
+    <button class="pub-nav-cta" onclick="backToCMS()">✏️ CMS Login</button>
+  </nav>
+
+  <div id="pub-home">
+    <div class="pub-hero">
+      <div class="pub-hero-inner">
+        <div class="hero-tag">Edisi Terbaru</div>
+        <h1>Suara <em>Aksara</em><br>Bojonggambir</h1>
+        <p class="pub-hero-meta">SMK Negeri Bojonggambir · NPSN 69989796 · Kab. Tasikmalaya · <span id="pub-article-count">0</span> Artikel Diterbitkan</p>
+      </div>
+    </div>
+    <div class="pub-content">
+      <div id="pub-featured-section"></div>
+      <div id="pub-all-section"></div>
+      <!-- JURUSAN BANNER -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border);">
+        <div style="background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--accent);border-radius:6px;padding:24px;">
+          <div style="font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Jurusan</div>
+          <h3 style="font-family:var(--font-display);font-size:20px;font-weight:900;margin-bottom:6px;">APHP</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;">Agribisnis Pengolahan Hasil Pertanian — Mengolah potensi alam lokal menjadi produk unggulan bernilai ekonomi tinggi.</p>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--blue);border-radius:6px;padding:24px;">
+          <div style="font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Jurusan</div>
+          <h3 style="font-family:var(--font-display);font-size:20px;font-weight:900;margin-bottom:6px;">DKV</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;">Desain Komunikasi Visual — Mengekspresikan ide kreatif melalui desain grafis, ilustrasi, dan media digital.</p>
+        </div>
+      </div>
+      <!-- SCHOOL FOOTER -->
+      <div style="margin-top:32px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;">
+        <div>
+          <div style="font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Identitas Sekolah</div>
+          <div style="font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:4px;">SMK Negeri Bojonggambir</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">NPSN: 69989796<br>Akreditasi: B<br>Berdiri: 13 Mei 2019</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Alamat</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">Jl. Bojonggambir, Kp. Mandalawangi<br>Desa Ciroyom, Kec. Bojonggambir<br>Kab. Tasikmalaya, Jawa Barat</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-ui);font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px;">Kontak</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7;">📧 smknbogam18@gmail.com<br>🌐 smknbojonggambir.sch.id<br>📋 SK: 421.5/9624 - Set.Disdik</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="article-detail" class="hidden">
+    <div class="detail-back" onclick="backToHome()">← Kembali</div>
+    <div class="detail-cat" id="det-cat"></div>
+    <h1 class="detail-title" id="det-title"></h1>
+    <div class="detail-byline">
+      <div class="byline-avatar" id="det-avatar"></div>
+      <div class="detail-byline-info">
+        <div class="detail-byline-name" id="det-author"></div>
+        <div class="detail-byline-meta" id="det-meta"></div>
+      </div>
+    </div>
+    <div class="detail-body" id="det-body"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA STORE
+// ═══════════════════════════════════════════
+
+const PASS = '123456';
+const KEPSEK_PASS = 'kepsek2025';
+const GURU_PASS   = 'guru2025';
+
+const CATEGORIES = ['Berita Sekolah','APHP — Agribisnis & Pertanian','DKV — Desain & Kreasi','Olahraga & Prestasi','Sastra & Budaya','Opini','Galeri Karya','Umum'];
+
+let currentUser = null;
+let currentPage = 'dashboard';
+let currentFilter = 'all';
+
+// Seed data
+function getSeedArticles() {
+  return [
+    {
+      id:'ART-001', title:'Produk Olahan Keripik Singkong APHP Tembus Pasar Tasikmalaya',
+      category:'APHP — Agribisnis & Pertanian',
+      content:`Siswa kelas XI APHP SMK Negeri Bojonggambir berhasil mengembangkan produk keripik singkong aneka rasa yang kini mulai dipasarkan di beberapa toko oleh-oleh di Kabupaten Tasikmalaya. Produk ini merupakan hasil dari praktik mata pelajaran Pengolahan Hasil Pertanian yang dibimbing langsung oleh guru produktif jurusan.\n\nDalam proses produksinya, siswa menggunakan bahan baku singkong lokal yang berasal dari petani sekitar Kecamatan Bojonggambir. "Kami ingin membuktikan bahwa hasil bumi lokal bisa diolah menjadi produk bernilai jual tinggi," ujar Sari, ketua kelompok produksi.\n\nKe depannya, produk ini akan dikembangkan dengan kemasan yang lebih menarik dan didaftarkan ke PIRT (Pangan Industri Rumah Tangga) agar dapat dipasarkan lebih luas secara online.`,
+      author:'Sari Nuraeni', kelas:'XI APHP', role:'siswa',
+      status:'approved', date:'2025-01-15', featured: true
+    },
+    {
+      id:'ART-002', title:'Karya Poster DKV Wakili Jawa Barat di Lomba Nasional',
+      category:'DKV — Desain & Kreasi',
+      content:`Tiga siswa jurusan Desain Komunikasi Visual (DKV) SMK Negeri Bojonggambir berhasil lolos seleksi provinsi dan mewakili Jawa Barat dalam Lomba Kompetensi Siswa (LKS) bidang Poster Design tingkat nasional. Prestasi membanggakan ini merupakan yang pertama kali diraih sekolah sejak berdiri tahun 2019.\n\nKarya yang dilombakan bertemakan "Lingkungan Hidup" dengan teknik digital illustration menggunakan tablet grafis. Proses kreatifnya memakan waktu lebih dari dua minggu dengan bimbingan intensif dari guru DKV.\n\n"Kami bangga sekali bisa membawa nama SMKN Bojonggambir ke tingkat nasional. Ini bukti bahwa sekolah baru pun bisa berprestasi," kata Reza, salah satu peserta lomba.`,
+      author:'Reza Maulana', kelas:'XI DKV', role:'siswa',
+      status:'approved', date:'2025-01-16', featured: true
+    },
+    {
+      id:'ART-003', title:'Praktik Pembuatan Yogurt dari Susu Sapi Lokal',
+      category:'APHP — Agribisnis & Pertanian',
+      content:`Laboratorium APHP SMK Negeri Bojonggambir kembali menjadi tempat inovasi. Kali ini, siswa kelas X APHP melaksanakan praktik pembuatan yogurt menggunakan susu sapi segar yang diperoleh langsung dari peternak di Desa Ciroyom, Kecamatan Bojonggambir.\n\nProses fermentasi dilakukan selama 8 jam dengan pengawasan ketat terhadap suhu dan kebersihan alat. Hasilnya adalah yogurt dengan tekstur creamy dan rasa asam yang segar — disukai oleh seluruh siswa yang mencicipinya.\n\nPraktik ini merupakan bagian dari kurikulum Pengolahan Hasil Ternak yang bertujuan membekali siswa dengan keterampilan nyata dalam industri pangan lokal.`,
+      author:'Dewi Rahayu', kelas:'X APHP', role:'siswa',
+      status:'approved', date:'2025-01-18', featured: false
+    },
+    {
+      id:'ART-004', title:'Profil Sekolah: 5 Tahun SMKN Bojonggambir Membangun Generasi',
+      category:'Berita Sekolah',
+      content:`SMK Negeri Bojonggambir resmi berdiri sejak 13 Mei 2019 berdasarkan SK Pendirian No. 421.5/9624 dari Dinas Pendidikan. Berlokasi di Jl. Bojonggambir, Kampung Mandalawangi, Desa Ciroyom, Kecamatan Bojonggambir, Kabupaten Tasikmalaya, sekolah ini telah menunjukkan perkembangan yang pesat.\n\nSaat ini sekolah memiliki dua jurusan unggulan: Agribisnis Pengolahan Hasil Pertanian (APHP) yang sesuai dengan potensi pertanian lokal, dan Desain Komunikasi Visual (DKV) yang membekali siswa dengan kemampuan kreatif di bidang digital.\n\nDengan akreditasi B dan semangat seluruh warga sekolah, SMKN Bojonggambir terus berkomitmen mencetak lulusan yang kompeten, berkarakter, dan siap menghadapi dunia kerja.`,
+      author:'Tim Redaksi AKSARA', kelas:'Kepsek', role:'kepsek',
+      status:'approved', date:'2025-01-20', featured: false
+    }
+  ];
+}
+
+function loadArticles() {
+  const stored = localStorage.getItem('aksara_v2_articles');
+  if (!stored) {
+    const seed = getSeedArticles();
+    localStorage.setItem('aksara_v2_articles', JSON.stringify(seed));
+    return seed;
+  }
+  return JSON.parse(stored);
+}
+
+function saveArticles(articles) {
+  localStorage.setItem('aksara_v2_articles', JSON.stringify(articles));
+}
+
+function getArticles() { return loadArticles(); }
+function setArticles(a) { saveArticles(a); }
+
+// ═══════════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════════
+
+let selectedRole = 'siswa';
+
+function selectRole(role, el) {
+  selectedRole = role;
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+
+  document.getElementById('kelas-group').style.display  = role === 'siswa' ? 'block' : 'none';
+  document.getElementById('mapel-group').style.display  = role === 'guru'  ? 'block' : 'none';
+
+  const hints = {
+    siswa:  '<strong>Demo Siswa:</strong> Bisa menulis & mengirim artikel untuk direview.<br>Password: <strong>123456</strong>',
+    guru:   '<strong>Demo Guru/Editor:</strong> Bisa review & approve artikel siswa.<br>Password: <strong>guru2025</strong>',
+    kepsek: '<strong>Demo Kepala Sekolah:</strong> Akses penuh: approve, reject, kelola semua.<br>Password: <strong>kepsek2025</strong>'
+  };
+  document.getElementById('login-hint').innerHTML = hints[role];
+}
+
+function doLogin() {
+  const name = document.getElementById('login-name').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const kelas = document.getElementById('login-kelas')?.value || '';
+  const mapel = document.getElementById('login-mapel')?.value || '';
+
+  if (!name) { toast('Masukkan nama atau email kamu', 'error'); return; }
+
+  const passwords = { siswa: PASS, guru: GURU_PASS, kepsek: KEPSEK_PASS };
+  if (pass !== passwords[selectedRole]) { toast('Password salah!', 'error'); return; }
+
+  currentUser = {
+    name, role: selectedRole,
+    kelas: selectedRole === 'siswa' ? kelas : '',
+    mapel: selectedRole === 'guru'  ? mapel : '',
+    initial: name.charAt(0).toUpperCase()
+  };
+
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  setupSidebar();
+  navigateTo('dashboard');
+  toast(`Selamat datang, ${name}! 👋`);
+}
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('login-name').value = '';
+  document.getElementById('login-pass').value = '';
+  document.getElementById('public-view').classList.add('hidden');
+}
+
+// ═══════════════════════════════════════════
+// SIDEBAR & NAVIGATION
+// ═══════════════════════════════════════════
+
+function setupSidebar() {
+  const { name, role, kelas, initial } = currentUser;
+  const avatarEl = document.getElementById('sb-avatar');
+  avatarEl.textContent = initial;
+  avatarEl.className = `user-avatar avatar-${role}`;
+
+  document.getElementById('sb-name').textContent = name + (kelas ? ` — ${kelas}` : '');
+  const roleLabel = { siswa:'Siswa', guru:'Guru / Editor', kepsek:'Kepala Sekolah' }[role];
+  document.getElementById('sb-role').innerHTML = `<span class="role-${role}">${roleLabel}</span>`;
+
+  const pendingCount = getArticles().filter(a => a.status === 'pending').length;
+
+  const navs = {
+    siswa: [
+      { id:'dashboard', icon:'📊', label:'Dasbor' },
+      { id:'tulis', icon:'✏️', label:'Tulis Artikel' },
+      { id:'artikel-saya', icon:'📋', label:'Artikel Saya' },
+    ],
+    guru: [
+      { id:'dashboard', icon:'📊', label:'Dasbor' },
+      { id:'tulis', icon:'✏️', label:'Tulis Artikel' },
+      { id:'artikel-saya', icon:'📋', label:'Artikel Saya' },
+      { id:'review', icon:'🔍', label:'Review Artikel', badge: pendingCount > 0 ? pendingCount : null },
+      { id:'semua-artikel', icon:'📰', label:'Semua Artikel' },
+    ],
+    kepsek: [
+      { id:'dashboard', icon:'📊', label:'Dasbor' },
+      { id:'review', icon:'🔍', label:'Review & Approve', badge: pendingCount > 0 ? pendingCount : null },
+      { id:'semua-artikel', icon:'📰', label:'Semua Artikel' },
+      { id:'tulis', icon:'✏️', label:'Tulis Pengumuman' },
+    ]
+  };
+
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '<div class="nav-section-label">Menu</div>';
+  navs[role].forEach(item => {
+    nav.innerHTML += `
+      <div class="nav-item" id="nav-${item.id}" onclick="navigateTo('${item.id}')">
+        <span class="nav-icon">${item.icon}</span>
+        <span>${item.label}</span>
+        ${item.badge ? `<span class="nav-badge">${item.badge}</span>` : ''}
+      </div>`;
+  });
+}
+
+function navigateTo(page) {
+  currentPage = page;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const navEl = document.getElementById(`nav-${page}`);
+  if (navEl) navEl.classList.add('active');
+
+  const titles = {
+    dashboard: 'Dasbor', tulis: 'Tulis Artikel', 'artikel-saya': 'Artikel Saya',
+    review: 'Review Artikel', 'semua-artikel': 'Semua Artikel'
+  };
+  document.getElementById('topbar-title').textContent = titles[page] || page;
+
+  const ca = document.getElementById('topbar-actions');
+  ca.innerHTML = '';
+  if (page === 'artikel-saya' || page === 'semua-artikel' || page === 'review') {
+    ca.innerHTML = `<button class="btn btn-primary btn-sm" onclick="navigateTo('tulis')">✏️ Tulis Baru</button>`;
+  }
+
+  const area = document.getElementById('content-area');
+  area.innerHTML = '';
+
+  if (page === 'dashboard')       renderDashboard(area);
+  else if (page === 'tulis')       renderEditor(area);
+  else if (page === 'artikel-saya') renderMyArticles(area);
+  else if (page === 'review')      renderReview(area);
+  else if (page === 'semua-artikel') renderAllArticles(area);
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════
+
+function renderDashboard(area) {
+  const articles = getArticles();
+  const myArticles  = articles.filter(a => a.author === currentUser.name);
+  const approved    = articles.filter(a => a.status === 'approved');
+  const pending     = articles.filter(a => a.status === 'pending');
+  const total       = articles.length;
+
+  let statsHtml = '';
+  if (currentUser.role === 'siswa') {
+    statsHtml = `
+      <div class="stat-card green"><div class="stat-num">${myArticles.length}</div><div class="stat-label">Artikel Saya</div></div>
+      <div class="stat-card blue"><div class="stat-num">${myArticles.filter(a=>a.status==='approved').length}</div><div class="stat-label">Terbit</div></div>
+      <div class="stat-card gold"><div class="stat-num">${myArticles.filter(a=>a.status==='pending').length}</div><div class="stat-label">Menunggu Review</div></div>
+      <div class="stat-card red"><div class="stat-num">${myArticles.filter(a=>a.status==='draft').length}</div><div class="stat-label">Draft</div></div>`;
+  } else {
+    statsHtml = `
+      <div class="stat-card green"><div class="stat-num">${total}</div><div class="stat-label">Total Artikel</div></div>
+      <div class="stat-card blue"><div class="stat-num">${approved.length}</div><div class="stat-label">Terbit</div></div>
+      <div class="stat-card gold"><div class="stat-num">${pending.length}</div><div class="stat-label">Perlu Review</div></div>
+      <div class="stat-card red"><div class="stat-num">${articles.filter(a=>a.status==='draft').length}</div><div class="stat-label">Draft</div></div>`;
+  }
+
+  const recent = (currentUser.role === 'siswa' ? myArticles : articles)
+    .slice(-4).reverse()
+    .map(a => `
+      <div class="article-item">
+        <div>
+          <div class="art-meta">${a.category} · ${a.date}</div>
+          <div class="art-title">${a.title}</div>
+          <div class="art-excerpt">${a.content.substring(0,100)}...</div>
+        </div>
+        <div class="art-actions">
+          <span class="badge badge-${a.status}">${statusLabel(a.status)}</span>
+        </div>
+      </div>`).join('') || '<div class="empty-state"><div class="empty-icon">📭</div><h3>Belum ada artikel</h3><p>Mulai tulis artikel pertamamu!</p></div>';
+
+  area.innerHTML = `
+    <div class="stats-grid">${statsHtml}</div>
+    ${pending.length > 0 && currentUser.role !== 'siswa' ? `
+    <div style="background:rgba(212,168,64,0.08);border:1px solid rgba(212,168,64,0.2);border-radius:6px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <span style="color:var(--gold);font-family:var(--font-ui);font-size:13px;font-weight:700;">⏳ Ada ${pending.length} artikel menunggu review</span>
+      <button class="btn btn-sm" style="background:var(--gold);color:var(--bg);" onclick="navigateTo('review')">Review Sekarang →</button>
+    </div>` : ''}
+    <div class="article-list">
+      <div class="list-header">
+        <h2>Aktivitas Terbaru</h2>
+        <button class="btn btn-ghost btn-sm" onclick="navigateTo('${currentUser.role==='siswa'?'artikel-saya':'semua-artikel'}')">Lihat Semua →</button>
+      </div>
+      ${recent}
+    </div>`;
+}
+
+// ═══════════════════════════════════════════
+// EDITOR
+// ═══════════════════════════════════════════
+
+let editingId = null;
+
+function renderEditor(area, prefillId = null) {
+  editingId = prefillId;
+  const article = prefillId ? getArticles().find(a=>a.id===prefillId) : null;
+
+  const catOptions = CATEGORIES.map(c =>
+    `<option value="${c}" ${article?.category===c?'selected':''}>${c}</option>`
+  ).join('');
+
+  area.innerHTML = `
+    <div class="editor-wrap">
+      <div class="editor-main">
+        <div class="editor-header">
+          <h3>${prefillId ? '✏️ Edit Artikel' : '✏️ Tulis Artikel Baru'}</h3>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="saveDraft()">💾 Simpan Draft</button>
+            <button class="btn btn-primary btn-sm" onclick="submitArticle()">🚀 Kirim untuk Review</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="toolbar-btn" onclick="insertMd('**','**')"><b>B</b></button>
+          <button class="toolbar-btn" onclick="insertMd('*','*')"><i>I</i></button>
+          <button class="toolbar-btn" onclick="insertMd('\n## ','')">H2</button>
+          <button class="toolbar-btn" onclick="insertMd('\n- ','')">List</button>
+          <button class="toolbar-btn" onclick="insertMd('\n\n','')">¶</button>
+        </div>
+        <div class="editor-body">
+          <div class="field field-title">
+            <label>Judul Artikel</label>
+            <input id="ed-title" placeholder="Tulis judul yang menarik..." value="${article?.title||''}"/>
+          </div>
+          <div class="field">
+            <label>Isi Artikel</label>
+            <textarea id="ed-content" placeholder="Tulis isi artikel di sini...
+
+Gunakan paragraf yang jelas dan informatif. Ceritakan fakta, opini, atau karya yang ingin kamu bagikan ke seluruh warga sekolah.">${article?.content||''}</textarea>
+          </div>
+        </div>
+      </div>
+      <div class="editor-sidebar">
+        <div class="side-panel">
+          <div class="panel-header">📋 Detail Artikel</div>
+          <div class="panel-body">
+            <div class="field">
+              <label>Kategori / Rubrik</label>
+              <select id="ed-cat">${catOptions}</select>
+            </div>
+            <div class="field">
+              <label>Penulis</label>
+              <input id="ed-author" value="${currentUser.name}" readonly style="opacity:0.6;cursor:not-allowed;"/>
+            </div>
+            ${currentUser.kelas ? `<div class="field"><label>Kelas</label><input value="${currentUser.kelas}" readonly style="opacity:0.6;cursor:not-allowed;"/></div>` : ''}
+          </div>
+        </div>
+        <div class="side-panel">
+          <div class="panel-header">📌 Status</div>
+          <div class="panel-body">
+            <div class="status-indicator si-${article?.status||'draft'}">
+              <span class="si-dot"></span>
+              <span>${statusLabel(article?.status||'draft')}</span>
+            </div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.6;">${
+              currentUser.role==='siswa'
+              ? 'Artikel akan direview oleh guru editor sebelum terbit di website majalah.'
+              : 'Sebagai guru/kepsek, artikel yang kamu kirim langsung bisa di-approve.'
+            }</p>
+          </div>
+        </div>
+        <div class="side-panel">
+          <div class="panel-header">💡 Tips Menulis</div>
+          <div class="panel-body">
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.7;">• Judul yang menarik membuat lebih banyak pembaca<br>• Gunakan paragraf pendek (3-5 kalimat)<br>• Sertakan fakta dan data bila perlu<br>• Periksa ejaan sebelum mengirim</p>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function insertMd(before, after) {
+  const ta = document.getElementById('ed-content');
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  const sel = ta.value.substring(start, end);
+  ta.value = ta.value.substring(0,start) + before + sel + after + ta.value.substring(end);
+  ta.focus();
+}
+
+function saveDraft() {
+  const title   = document.getElementById('ed-title').value.trim();
+  const content = document.getElementById('ed-content').value.trim();
+  const cat     = document.getElementById('ed-cat').value;
+  if (!title) { toast('Isi judul dulu ya!', 'error'); return; }
+
+  const articles = getArticles();
+  if (editingId) {
+    const idx = articles.findIndex(a=>a.id===editingId);
+    articles[idx] = {...articles[idx], title, content, category: cat, status:'draft'};
+  } else {
+    const id = 'ART-' + String(Date.now()).slice(-5);
+    articles.push({
+      id, title, content, category: cat,
+      author: currentUser.name, kelas: currentUser.kelas||currentUser.role,
+      role: currentUser.role, status:'draft',
+      date: new Date().toISOString().split('T')[0], featured: false
+    });
+    editingId = id;
+  }
+  setArticles(articles);
+  toast('Draft tersimpan ✓');
+  navigateTo('artikel-saya');
+}
+
+function submitArticle() {
+  const title   = document.getElementById('ed-title').value.trim();
+  const content = document.getElementById('ed-content').value.trim();
+  const cat     = document.getElementById('ed-cat').value;
+  if (!title)   { toast('Isi judul dulu!', 'error'); return; }
+  if (content.length < 50) { toast('Isi artikel terlalu pendek (min. 50 karakter)', 'error'); return; }
+
+  const articles = getArticles();
+  const newStatus = currentUser.role === 'kepsek' ? 'approved' : 'pending';
+
+  if (editingId) {
+    const idx = articles.findIndex(a=>a.id===editingId);
+    articles[idx] = {...articles[idx], title, content, category: cat, status: newStatus};
+  } else {
+    const id = 'ART-' + String(Date.now()).slice(-5);
+    articles.push({
+      id, title, content, category: cat,
+      author: currentUser.name, kelas: currentUser.kelas||currentUser.role,
+      role: currentUser.role, status: newStatus,
+      date: new Date().toISOString().split('T')[0], featured: false
+    });
+  }
+  setArticles(articles);
+
+  const msg = newStatus === 'approved'
+    ? '🎉 Artikel terbit langsung di majalah!'
+    : '📨 Artikel dikirim untuk direview editor!';
+  toast(msg);
+  navigateTo('artikel-saya');
+}
+
+// ═══════════════════════════════════════════
+// MY ARTICLES
+// ═══════════════════════════════════════════
+
+function renderMyArticles(area) {
+  const articles = getArticles().filter(a => a.author === currentUser.name).reverse();
+  renderArticleList(area, articles, 'artikel-saya', 'Artikel Saya');
+}
+
+function renderAllArticles(area) {
+  const articles = getArticles().slice().reverse();
+  renderArticleList(area, articles, 'semua-artikel', 'Semua Artikel');
+}
+
+function renderArticleList(area, articles, pageId, title) {
+  let filter = 'all';
+  const filters = ['all','draft','pending','approved','rejected'];
+  const filterLabels = {all:'Semua',draft:'Draft',pending:'Menunggu',approved:'Terbit',rejected:'Ditolak'};
+
+  function render(f) {
+    filter = f;
+    const filtered = f === 'all' ? articles : articles.filter(a=>a.status===f);
+    const items = filtered.length ? filtered.map(a => {
+      let actions = `<span class="badge badge-${a.status}">${statusLabel(a.status)}</span>`;
+      if (a.status === 'draft' || a.status === 'rejected') {
+        actions += `<button class="btn btn-blue btn-sm" onclick="editArticle('${a.id}')">Edit</button>`;
+      }
+      if (currentUser.role !== 'siswa') {
+        if (a.status === 'pending' || a.status === 'approved') {
+          actions += `<button class="btn btn-danger btn-sm" onclick="rejectArticle('${a.id}')">Tolak</button>`;
+        }
+        if (a.status === 'pending') {
+          actions += `<button class="btn btn-primary btn-sm" onclick="approveArticle('${a.id}')">Approve</button>`;
+        }
+      }
+      return `
+        <div class="article-item">
+          <div>
+            <div class="art-meta">
+              <span class="badge-cat" style="display:inline;padding:2px 6px;background:rgba(90,180,212,0.12);color:var(--blue);border-radius:2px;font-size:10px;font-family:var(--font-ui);font-weight:700;">${a.category}</span>
+              · ${a.author} · ${a.date}
+            </div>
+            <div class="art-title">${a.title}</div>
+            <div class="art-excerpt">${a.content.substring(0,120)}...</div>
+          </div>
+          <div class="art-actions">${actions}</div>
+        </div>`;
+    }).join('') : `<div class="empty-state"><div class="empty-icon">📭</div><h3>Tidak ada artikel</h3><p>Tidak ada artikel dengan filter ini.</p></div>`;
+
+    const filterBtns = filters.map(f =>
+      `<button class="filter-btn ${filter===f?'active':''}" onclick="this.closest('.content-area')._rerender('${f}')">${filterLabels[f]}</button>`
+    ).join('');
+
+    area.innerHTML = `
+      <div class="article-list">
+        <div class="list-header">
+          <h2>${title} <span style="color:var(--muted);font-size:15px;font-family:var(--font-body);font-weight:400;">(${filtered.length})</span></h2>
+          <div class="list-filters">${filterBtns}</div>
+        </div>
+        ${items}
+      </div>`;
+
+    area._rerender = render;
+    area.querySelectorAll('.filter-btn').forEach((btn, i) => {
+      btn.onclick = () => render(filters[i]);
+    });
+  }
+
+  render('all');
+  area._rerender = render;
+}
+
+function renderReview(area) {
+  const articles = getArticles().filter(a => a.status === 'pending').reverse();
+  if (!articles.length) {
+    area.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div><h3>Semua artikel sudah direview</h3><p>Tidak ada artikel yang menunggu review saat ini.</p></div>`;
+    return;
+  }
+  const items = articles.map(a => `
+    <div class="article-item" style="align-items:flex-start;">
+      <div style="flex:1;">
+        <div class="art-meta">
+          <span class="badge badge-pending">⏳ Menunggu Review</span>
+          &nbsp; <span class="badge-cat" style="display:inline;padding:2px 6px;background:rgba(90,180,212,0.12);color:var(--blue);border-radius:2px;font-size:10px;font-family:var(--font-ui);font-weight:700;">${a.category}</span>
+          · ${a.author} (${a.kelas}) · ${a.date}
+        </div>
+        <div class="art-title">${a.title}</div>
+        <div class="art-excerpt">${a.content.substring(0,200)}...</div>
+      </div>
+      <div class="art-actions" style="margin-top:4px;">
+        <button class="btn btn-ghost btn-sm" onclick="previewArticle('${a.id}')">👁 Baca</button>
+        <button class="btn btn-danger btn-sm" onclick="rejectArticle('${a.id}')">✗ Tolak</button>
+        <button class="btn btn-primary btn-sm" onclick="approveArticle('${a.id}')">✓ Approve & Terbitkan</button>
+      </div>
+    </div>`).join('');
+
+  area.innerHTML = `
+    <div style="background:rgba(212,168,64,0.06);border:1px solid rgba(212,168,64,0.2);border-radius:6px;padding:14px 18px;margin-bottom:20px;">
+      <span style="color:var(--gold);font-family:var(--font-ui);font-size:13px;font-weight:700;">⏳ ${articles.length} artikel menunggu persetujuanmu</span>
+    </div>
+    <div class="article-list">
+      <div class="list-header"><h2>Antrian Review</h2></div>
+      ${items}
+    </div>`;
+}
+
+function editArticle(id) {
+  navigateTo('tulis');
+  setTimeout(() => {
+    renderEditor(document.getElementById('content-area'), id);
+  }, 50);
+}
+
+function approveArticle(id) {
+  const articles = getArticles();
+  const idx = articles.findIndex(a=>a.id===id);
+  articles[idx].status = 'approved';
+  setArticles(articles);
+  setupSidebar();
+  toast(`✅ Artikel "${articles[idx].title}" terbit di majalah!`);
+  navigateTo(currentPage);
+}
+
+function rejectArticle(id) {
+  const articles = getArticles();
+  const idx = articles.findIndex(a=>a.id===id);
+  articles[idx].status = 'rejected';
+  setArticles(articles);
+  setupSidebar();
+  toast(`Artikel ditolak dan dikembalikan ke penulis.`, 'error');
+  navigateTo(currentPage);
+}
+
+function previewArticle(id) {
+  const a = getArticles().find(x=>x.id===id);
+  if (!a) return;
+  showModal(`📖 ${a.title}`,
+    `<strong>Penulis:</strong> ${a.author} (${a.kelas})<br><strong>Kategori:</strong> ${a.category}<br><br>${a.content.substring(0,400)}...`,
+    [
+      { label:'✗ Tolak', cls:'btn-danger', action:`rejectArticle('${id}');closeModal()` },
+      { label:'✓ Approve & Terbitkan', cls:'btn-primary', action:`approveArticle('${id}');closeModal()` }
+    ]
+  );
+}
+
+// ═══════════════════════════════════════════
+// PUBLIC MAGAZINE
+// ═══════════════════════════════════════════
+
+let pubCurrentFilter = 'all';
+
+function showPublic() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('public-view').classList.remove('hidden');
+  document.getElementById('pub-home').classList.remove('hidden');
+  document.getElementById('article-detail').classList.add('hidden');
+  renderPublic('all');
+}
+
+function backToCMS() {
+  document.getElementById('public-view').classList.add('hidden');
+  if (currentUser) {
+    document.getElementById('app').classList.remove('hidden');
+  } else {
+    document.getElementById('login-screen').classList.remove('hidden');
+  }
+}
+
+function pubFilter(cat) {
+  pubCurrentFilter = cat;
+  document.getElementById('pub-home').classList.remove('hidden');
+  document.getElementById('article-detail').classList.add('hidden');
+  renderPublic(cat);
+}
+
+function renderPublic(filter) {
+  const all = getArticles().filter(a => a.status === 'approved');
+  const articles = filter === 'all' ? all : all.filter(a => a.category === filter);
+  document.getElementById('pub-article-count').textContent = all.length;
+
+  // Featured
+  const featured = articles.filter(a => a.featured);
+  const regular  = articles.filter(a => !a.featured);
+
+  let featuredHtml = '';
+  if (featured.length > 0) {
+    const main = featured[0];
+    const sides = featured.slice(1, 3);
+    featuredHtml = `
+      <div class="section-head"><h2>Artikel Unggulan</h2><span>Featured</span></div>
+      <div class="featured-grid">
+        <div class="featured-main" onclick="openArticle('${main.id}')">
+          <div class="feat-cat">${main.category}</div>
+          <h2 class="feat-title">${main.title}</h2>
+          <p class="feat-excerpt">${main.content.substring(0,200)}...</p>
+          <div class="feat-byline">
+            <div class="byline-avatar">${main.author.charAt(0)}</div>
+            <span>${main.author} · ${main.kelas} · ${main.date}</span>
+          </div>
+        </div>
+        <div class="featured-side">
+          ${sides.map(a => `
+            <div class="pub-card-sm" onclick="openArticle('${a.id}')">
+              <div class="feat-cat">${a.category}</div>
+              <div class="feat-title">${a.title}</div>
+              <div class="feat-excerpt">${a.content.substring(0,100)}...</div>
+              <div class="feat-byline">
+                <div class="byline-avatar" style="width:22px;height:22px;font-size:11px;">${a.author.charAt(0)}</div>
+                <span style="font-size:11px;">${a.author} · ${a.date}</span>
+              </div>
+            </div>`).join('')}
+          ${sides.length === 0 ? `<div class="pub-card-sm" style="display:flex;align-items:center;justify-content:center;opacity:0.3;"><p style="font-size:13px;">Belum ada artikel unggulan kedua</p></div>` : ''}
+        </div>
+      </div>`;
+  }
+
+  const allHtml = articles.length > 0 ? `
+    <div class="section-head" style="margin-top:${featured.length?'0':'0'}px"><h2>${filter==='all'?'Semua Artikel':filter}</h2><span>${articles.length} artikel</span></div>
+    <div class="article-grid">
+      ${articles.map(a => `
+        <div class="pub-article-card" onclick="openArticle('${a.id}')">
+          <div class="feat-cat">${a.category}</div>
+          <div class="feat-title">${a.title}</div>
+          <div class="feat-excerpt">${a.content.substring(0,150)}...</div>
+          <div class="feat-byline" style="margin-top:auto;">
+            <div class="byline-avatar" style="width:24px;height:24px;font-size:11px;">${a.author.charAt(0)}</div>
+            <span style="font-size:11px;">${a.author} · ${a.kelas} · ${a.date}</span>
+          </div>
+        </div>`).join('')}
+    </div>` : `<div class="empty-state"><div class="empty-icon">📭</div><h3>Belum ada artikel</h3><p>Belum ada artikel yang terbit di kategori ini.</p></div>`;
+
+  document.getElementById('pub-featured-section').innerHTML = featuredHtml;
+  document.getElementById('pub-all-section').innerHTML = allHtml;
+}
+
+function openArticle(id) {
+  const a = getArticles().find(x=>x.id===id);
+  if (!a) return;
+  document.getElementById('pub-home').classList.add('hidden');
+  document.getElementById('article-detail').classList.remove('hidden');
+  document.getElementById('det-cat').textContent = a.category;
+  document.getElementById('det-title').textContent = a.title;
+  document.getElementById('det-avatar').textContent = a.author.charAt(0);
+  document.getElementById('det-author').textContent = a.author;
+  document.getElementById('det-meta').textContent = `${a.kelas} · ${a.date} · ${a.category}`;
+  document.getElementById('det-body').innerHTML = a.content.split('\n').filter(p=>p.trim()).map(p=>`<p>${p}</p>`).join('');
+  window.scrollTo(0,0);
+}
+
+function backToHome() {
+  document.getElementById('pub-home').classList.remove('hidden');
+  document.getElementById('article-detail').classList.add('hidden');
+}
+
+// ═══════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════
+
+function statusLabel(s) {
+  return { draft:'📝 Draft', pending:'⏳ Menunggu', approved:'✅ Terbit', rejected:'✗ Ditolak' }[s] || s;
+}
+
+function toast(msg, type='') {
+  const wrap = document.getElementById('toast');
+  const el = document.createElement('div');
+  el.className = `toast-msg ${type}`;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+
+function showModal(title, content, buttons) {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'modal-overlay';
+  overlay.innerHTML = `
+    <div class="modal">
+      <h3>${title}</h3>
+      <p>${content}</p>
+      <div class="modal-actions">
+        ${buttons.map(b => `<button class="btn ${b.cls}" onclick="${b.action}">${b.label}</button>`).join('')}
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+
+function closeModal() {
+  const m = document.getElementById('modal-overlay');
+  if (m) m.remove();
+}
+
+// Init: auto-select role display
+selectRole('siswa', document.querySelector('.role-tab'));
+</script>
+</body>
+</html>
